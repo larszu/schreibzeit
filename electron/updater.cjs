@@ -47,9 +47,12 @@ function einstellungen(datei) {
   };
 }
 
-function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, portable }) {
+// fortschritt: Anteil 0..1 für die Taskleiste, 2 = noch unbekannt, -1 = fertig.
+function erstelleUpdater({ autoUpdater, fortschritt = () => {}, frage, oeffne, version, platform, arch, portable }) {
   const art = installArt({ platform, portable });
   let laeuft = false;
+  let laut = false; // jemand hat von Hand gesucht und wartet auf eine Antwort
+  let download = null; // { version, prozent, abbruch }, solange geladen wird
 
   if (autoUpdater) {
     autoUpdater.autoDownload = false;
@@ -58,6 +61,11 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
     autoUpdater.allowDowngrade = false;
     // Ohne Zuhörer beendet ein 'error'-Ereignis den Hauptprozess.
     autoUpdater.on('error', () => {});
+    autoUpdater.on('download-progress', ({ percent }) => {
+      if (!download) return;
+      download.prozent = Math.floor(percent);
+      fortschritt(percent / 100);
+    });
   }
 
   async function fehler(message, detail) {
@@ -70,9 +78,23 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
     if (wahl === 0) await oeffne(RELEASE_SEITE);
   }
 
-  async function ablauf(manuell) {
+  // Erneutes Suchen während des Downloads zeigt den Stand und bietet den Abbruch an.
+  async function zeigeDownload() {
+    const d = download;
+    const wahl = await frage({
+      type: 'info',
+      message: `Version ${d.version} wird geladen: ${d.prozent} %`,
+      detail: 'Du kannst so lange weiterarbeiten.',
+      buttons: ['Download abbrechen', 'Weiter laden'],
+      defaultId: 1,
+    });
+    if (wahl === 0) d.abbruch.cancel();
+    return 'laedt';
+  }
+
+  async function ablauf() {
     if (!autoUpdater || art === 'keine') {
-      if (!manuell) return 'keine';
+      if (!laut) return 'keine';
       await fehler('Hier gibt es keine Update-Prüfung.', 'Neue Versionen stehen auf der Release-Seite.');
       return 'keine';
     }
@@ -81,11 +103,11 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
     try {
       ergebnis = await autoUpdater.checkForUpdates();
     } catch {
-      if (manuell) await fehler('Die Prüfung hat nicht geklappt.', 'Besteht eine Internetverbindung?');
+      if (laut) await fehler('Die Prüfung hat nicht geklappt.', 'Besteht eine Internetverbindung?');
       return 'fehler';
     }
     if (!ergebnis?.isUpdateAvailable) {
-      if (manuell) {
+      if (laut) {
         await frage({ type: 'info', message: `Schreibzeit ${version} ist aktuell.`, buttons: ['OK'] });
       }
       return 'aktuell';
@@ -97,6 +119,7 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
       `Kanal: stabil · ${platform === 'darwin' ? 'macOS' : 'Windows'} ${arch}${portable ? ' (portable)' : ''}`,
       info.releaseDate ? `Veröffentlicht: ${String(info.releaseDate).slice(0, 10)}` : '',
       alsText(info.releaseNotes),
+      art === 'selbst' ? 'Der Fortschritt steht in der Taskleiste. „Nach Updates suchen“ zeigt ihn an und kann den Download abbrechen.' : '',
       art === 'manuell' ? 'Diese Ausgabe wird von Hand ersetzt: neue Datei laden, alte austauschen.' : '',
     ]
       .filter(Boolean)
@@ -113,9 +136,14 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
       return 'release-seite';
     }
 
-    try {
-      await autoUpdater.downloadUpdate();
-    } catch {
+    const abbruch = ergebnis.cancellationToken;
+    download = { version: info.version, prozent: 0, abbruch };
+    fortschritt(2);
+    const gescheitert = await autoUpdater.downloadUpdate(abbruch).then(() => false, () => true);
+    download = null;
+    fortschritt(-1);
+    if (gescheitert && abbruch.cancelled) return 'abgebrochen';
+    if (gescheitert) {
       await fehler('Der Download hat nicht geklappt.', 'Unvollständige oder veränderte Dateien werden verworfen.');
       return 'fehler';
     }
@@ -134,12 +162,15 @@ function erstelleUpdater({ autoUpdater, frage, oeffne, version, platform, arch, 
 
   return {
     async pruefen({ manuell = false } = {}) {
+      if (manuell) laut = true;
+      if (download && manuell) return zeigeDownload();
       if (laeuft) return 'laeuft';
       laeuft = true;
       try {
-        return await ablauf(manuell);
+        return await ablauf();
       } finally {
         laeuft = false;
+        laut = false;
       }
     },
   };

@@ -7,7 +7,8 @@ export function einstellungen(datei: string): {
 };
 export function erstelleUpdater(o: {
   autoUpdater: unknown;
-  frage: (o: { type: string; message: string; detail?: string; buttons: string[] }) => Promise<number>;
+  fortschritt?: (anteil: number) => void;
+  frage: (o: { type: string; message: string; detail?: string; buttons: string[]; defaultId?: number }) => Promise<number>;
   oeffne: (url: string) => unknown;
   version: string;
   platform: string;

@@ -91,6 +91,7 @@ Updates suchen**; die Suche beim Start lässt sich im selben Menü abschalten. E
 ungefragt geladen oder installiert:
 
 - **Windows-Setup:** Version und Änderungen ansehen, *Herunterladen*, später *Jetzt neu starten*.
+  Den Fortschritt zeigt die Taskleiste; erneutes Suchen zeigt ihn an und bietet den Abbruch.
 - **Windows-Portable und macOS:** Die App öffnet die Release-Seite, die Datei wird von Hand ersetzt.
 - **Offline oder bei Fehlern** läuft die installierte Version unverändert weiter.
 
