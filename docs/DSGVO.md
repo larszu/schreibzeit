@@ -28,6 +28,10 @@
 App aus Datenschutzsicht unkritisch** – vergleichbar mit einer lokalen Datei auf dem
 Dienstgerät.
 
+**Update-Suche (nur Desktop-App):** Beim Start und auf Wunsch fragt die App bei GitHub
+(USA) nach der neuesten Version. Dabei fallen die üblichen Verbindungsdaten an (IP-Adresse),
+**keine** Daten aus der App. Abschaltbar unter *Hilfe → Beim Start suchen*.
+
 ## 2. Welche personenbezogenen Daten verarbeitet werden
 
 - **Kinderdaten:** Name (oder Initialen), Klasse, Lernstand, Notizen, Lernwörter, Texte.

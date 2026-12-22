@@ -84,6 +84,19 @@ Die App lässt sich mit einem Klick als Webseite veröffentlichen:
 
 ---
 
+## 🔄 Updates (Desktop-App)
+
+Die Desktop-App sucht beim Start nach einer neuen Version und auf Wunsch über **Hilfe → Nach
+Updates suchen**; die Suche beim Start lässt sich im selben Menü abschalten. Es wird nichts
+ungefragt geladen oder installiert:
+
+- **Windows-Setup:** Version und Änderungen ansehen, *Herunterladen*, später *Jetzt neu starten*.
+- **Windows-Portable und macOS:** Die App öffnet die Release-Seite, die Datei wird von Hand ersetzt.
+- **Offline oder bei Fehlern** läuft die installierte Version unverändert weiter.
+
+Geprüft wird die Prüfsumme (SHA-512) aus den Release-Dateien. Ein zusätzlich signiertes
+Manifest gibt es noch nicht.
+
 ## 📸 Screenshots
 
 <table>

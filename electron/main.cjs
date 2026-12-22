@@ -4,6 +4,7 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
+const { erstelleUpdater, einstellungen } = require('./updater.cjs');
 
 const isDev = !!process.env.ELECTRON_START_URL;
 
@@ -96,7 +97,35 @@ function createWindow() {
   }
 }
 
+// Updates: nur prüfen, wenn gepackt; geladen wird erst nach Zustimmung.
+function richteUpdatesEin() {
+  const wahl = einstellungen(path.join(app.getPath('userData'), 'update.json'));
+  const updater = erstelleUpdater({
+    autoUpdater: app.isPackaged ? require('electron-updater').autoUpdater : null,
+    frage: async (optionen) => {
+      const win = BrowserWindow.getAllWindows()[0];
+      const voll = { cancelId: optionen.buttons.length - 1, ...optionen };
+      const { response } = win
+        ? await dialog.showMessageBox(win, voll)
+        : await dialog.showMessageBox(voll);
+      return response;
+    },
+    oeffne: (url) => shell.openExternal(url),
+    version: app.getVersion(),
+    platform: process.platform,
+    arch: process.arch,
+    portable: !!process.env.PORTABLE_EXECUTABLE_DIR,
+  });
+  ipcMain.handle('sz-update-pruefen', () => updater.pruefen({ manuell: true }));
+  ipcMain.handle('sz-update-auto', () => wahl.autoPruefen());
+  ipcMain.handle('sz-update-auto-setzen', (_event, wert) => wahl.setzeAutoPruefen(wert === true));
+  if (app.isPackaged && wahl.autoPruefen()) {
+    setTimeout(() => void updater.pruefen(), 5000);
+  }
+}
+
 app.whenReady().then(() => {
+  richteUpdatesEin();
   createWindow();
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
