@@ -107,6 +107,7 @@ function richteUpdatesEin() {
   const wahl = einstellungen(path.join(app.getPath('userData'), 'update.json'));
   const updater = erstelleUpdater({
     autoUpdater: app.isPackaged ? require('electron-updater').autoUpdater : null,
+    fortschritt: (anteil) => BrowserWindow.getAllWindows()[0]?.setProgressBar(anteil),
     frage: async (optionen) => {
       const win = BrowserWindow.getAllWindows()[0];
       const voll = { cancelId: optionen.buttons.length - 1, ...optionen };
