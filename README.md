@@ -283,6 +283,9 @@ npm run build:win       # Windows: NSIS-Installer + Portable-.exe
 npm run build:mac       # macOS: .dmg
 ```
 
+> **App-Symbol:** kommt aus [larszu/lz-icons](https://github.com/larszu/lz-icons)
+> (`build/`, `public/favicon.svg`, `public/icons/`) – von dort kopieren, nicht neu zeichnen.
+
 > **Ohne Adminrechte an Schul-PCs:** entweder die gehostete **Web/PWA**-Version
 > (über „Installieren" zum Startbildschirm) oder die **Windows-Portable-.exe**
 > aus den [Releases](../../releases) – einfach doppelklicken, keine Installation.
