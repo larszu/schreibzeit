@@ -84,6 +84,19 @@ Die App lässt sich mit einem Klick als Webseite veröffentlichen:
 
 ---
 
+## 🔄 Updates (Desktop-App)
+
+Die Desktop-App sucht beim Start nach einer neuen Version und auf Wunsch über **Hilfe → Nach
+Updates suchen**; die Suche beim Start lässt sich im selben Menü abschalten. Es wird nichts
+ungefragt geladen oder installiert:
+
+- **Windows-Setup:** Version und Änderungen ansehen, *Herunterladen*, später *Jetzt neu starten*.
+- **Windows-Portable und macOS:** Die App öffnet die Release-Seite, die Datei wird von Hand ersetzt.
+- **Offline oder bei Fehlern** läuft die installierte Version unverändert weiter.
+
+Geprüft wird die Prüfsumme (SHA-512) aus den Release-Dateien. Ein zusätzlich signiertes
+Manifest gibt es noch nicht.
+
 ## 📸 Screenshots
 
 <table>
@@ -216,7 +229,7 @@ Kartei eines Kindes dann **„Aus Grundwortschatz"** öffnen → einzelne Wörte
 
 ## 🔐 Datenschutz (DSGVO)
 - **Local-first:** alle Daten ausschließlich lokal (IndexedDB) auf dem Gerät
-- **Keine Telemetrie, kein Tracking, keine externen Aufrufe** – einzige Ausnahme: die bewusst ausgelösten KI-Funktionen (Übungstext/Foto-Texterkennung)
+- **Keine Telemetrie, kein Tracking, keine externen Aufrufe** – Ausnahmen: die bewusst ausgelösten KI-Funktionen (Übungstext/Foto-Texterkennung) und in der Desktop-App die abschaltbare Update-Suche bei GitHub (ohne App-Daten)
 - Option **„nur Initialen/Spitznamen statt Klarnamen"**
 - **Pseudonym-Workflow:** Kinder nur mit **Nummern/Decknamen** anlegen und den **Klarnamen über „Namensschlüssel drucken"** auf Papier festhalten (offline &amp; sicher aufbewahren) – so liegt **kein Klarname in der App**
 - **„Alle Daten löschen"** entfernt sämtliche Daten unwiderruflich

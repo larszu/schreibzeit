@@ -15,7 +15,8 @@
 - **Keine Telemetrie, kein Tracking, keine Analyse, keine Cookies** zu Marketingzwecken.
 - **Keine externen Ressourcen zur Laufzeit** (Schriften, Skripte, Icons sind gebündelt).
 - **Einzige ausgehende Verbindungen** sind die von der Lehrkraft aktiv ausgelösten
-  KI-Aufrufe (siehe §3). Ohne KI-Nutzung gibt es **keinerlei** Datenabfluss.
+  KI-Aufrufe (siehe §3) und in der Desktop-App die abschaltbare Update-Suche (siehe unten).
+  Ohne KI-Nutzung verlassen **keinerlei** Inhalte aus der App das Gerät.
 - **Betroffenenrechte technisch unterstützt:** Export (Auskunft/Portabilität) und
   „Alle Daten löschen" (Löschung) sind eingebaut; Korrektur jederzeit möglich.
 - **Datenminimierung:** Option „nur Initialen/Spitznamen statt Klarnamen".
@@ -27,6 +28,11 @@
 ➡️ **Für den reinen Offline-Betrieb (Kartei, Knickblatt, Wortkarten, Druck) ist die
 App aus Datenschutzsicht unkritisch** – vergleichbar mit einer lokalen Datei auf dem
 Dienstgerät.
+
+**Update-Suche (nur Desktop-App):** Beim Start und auf Wunsch fragt die App bei GitHub
+(USA) nach der neuesten Version; die Windows-Installation lädt sie nach Bestätigung auch von
+dort herunter. Dabei fallen die üblichen Verbindungsdaten an (IP-Adresse),
+**keine** Daten aus der App. Abschaltbar unter *Hilfe → Beim Start suchen*.
 
 ## 2. Welche personenbezogenen Daten verarbeitet werden
 

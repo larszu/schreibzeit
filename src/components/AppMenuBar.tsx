@@ -71,6 +71,11 @@ export function AppMenuBar() {
   const setEinstellungenOffen = useUiStore((s) => s.setEinstellungenOffen);
   const istMac = typeof window !== 'undefined' && window.schreibzeit?.plattform === 'darwin';
   const mod = istMac ? '⌘' : 'Strg';
+  const desktop = typeof window !== 'undefined' ? window.schreibzeit : undefined;
+  const [autoPruefen, setAutoPruefen] = useState(true);
+  useEffect(() => {
+    void desktop?.autoPruefen?.().then(setAutoPruefen);
+  }, [desktop]);
 
   function zeige(text: string) {
     setMeldung(text);
@@ -153,7 +158,28 @@ export function AppMenuBar() {
       </Dropdown>
       <Dropdown label="Hilfe">
         {(close) => (
-          <MenuItem onClick={() => { close(); setAboutOffen(true); }}>Über Schreibzeit</MenuItem>
+          <>
+            {desktop?.updatePruefen && (
+              <>
+                <MenuItem onClick={() => { close(); void desktop.updatePruefen(); }}>
+                  Nach Updates suchen
+                </MenuItem>
+                <MenuItem
+                  onClick={() => {
+                    close();
+                    const neu = !autoPruefen;
+                    setAutoPruefen(neu);
+                    void desktop.setzeAutoPruefen(neu);
+                    zeige(neu ? 'Beim Start wird nach Updates gesucht.' : 'Keine Suche beim Start.');
+                  }}
+                  kbd={autoPruefen ? 'an' : 'aus'}
+                >
+                  Beim Start suchen
+                </MenuItem>
+              </>
+            )}
+            <MenuItem onClick={() => { close(); setAboutOffen(true); }}>Über Schreibzeit</MenuItem>
+          </>
         )}
       </Dropdown>
 

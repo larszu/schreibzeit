@@ -5,6 +5,9 @@ declare const __APP_VERSION__: string;
 
 interface Window {
   schreibzeit?: {
+    updatePruefen(): Promise<string>;
+    autoPruefen(): Promise<boolean>;
+    setzeAutoPruefen(wert: boolean): Promise<void>;
     istDesktop: boolean;
     plattform: string;
     print?: () => Promise<boolean>;

@@ -48,11 +48,16 @@ jobs:
         include:
           - os: macos-latest
             build: npm run build:mac
-            artifacts: 'release/*.dmg'
+            artifacts: |
+              release/*.dmg
+              release/*.blockmap
+              release/latest-mac.yml
           - os: windows-latest
             build: npm run build:win
             artifacts: |
               release/*.exe
+              release/*.blockmap
+              release/latest.yml
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4

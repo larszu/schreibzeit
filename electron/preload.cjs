@@ -8,4 +8,7 @@ contextBridge.exposeInMainWorld('schreibzeit', {
   // Nativer Druck (vermeidet die Windows-Meldung „keine Seitenansicht").
   print: () => ipcRenderer.invoke('sz-print'),
   printToPDF: () => ipcRenderer.invoke('sz-print-pdf'),
+  updatePruefen: () => ipcRenderer.invoke('sz-update-pruefen'),
+  autoPruefen: () => ipcRenderer.invoke('sz-update-auto'),
+  setzeAutoPruefen: (wert) => ipcRenderer.invoke('sz-update-auto-setzen', wert),
 });
