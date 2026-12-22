@@ -129,5 +129,10 @@
       "category": "Education",
       "artifactName": "Schreibzeit-${version}.AppImage"
     }
+  },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
   }
 }
