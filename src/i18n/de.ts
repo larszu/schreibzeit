@@ -54,7 +54,7 @@ export const de = {
   },
   datenschutz: {
     titel: 'Datenschutz',
-    text: 'Alle Daten bleiben ausschließlich lokal auf diesem Gerät (im Browser). Es gibt keine Telemetrie und kein Tracking. Die einzigen externen Aufrufe sind die von Ihnen ausgelösten KI-Funktionen: Übungstexte (Google Gemini) und – falls genutzt – die Foto-Texterkennung (Gemini bzw. optional Claude Vision).',
+    text: 'Alle Daten bleiben ausschließlich lokal auf diesem Gerät (im Browser). Es gibt keine Telemetrie und kein Tracking. Die einzigen externen Aufrufe sind die von Ihnen ausgelösten KI-Funktionen: Übungstexte (Google Gemini) und – falls genutzt – die Foto-Texterkennung (Gemini bzw. optional Claude Vision). In der Desktop-App kommt die abschaltbare Update-Suche bei GitHub hinzu; dabei werden keine Daten aus der App übertragen.',
     verstanden: 'Verstanden',
     hinweisInitialen: 'Tipp: In den Einstellungen können Sie „nur Initialen statt Klarnamen" aktivieren.',
   },

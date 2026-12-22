@@ -229,7 +229,7 @@ Kartei eines Kindes dann **„Aus Grundwortschatz"** öffnen → einzelne Wörte
 
 ## 🔐 Datenschutz (DSGVO)
 - **Local-first:** alle Daten ausschließlich lokal (IndexedDB) auf dem Gerät
-- **Keine Telemetrie, kein Tracking, keine externen Aufrufe** – einzige Ausnahme: die bewusst ausgelösten KI-Funktionen (Übungstext/Foto-Texterkennung)
+- **Keine Telemetrie, kein Tracking, keine externen Aufrufe** – Ausnahmen: die bewusst ausgelösten KI-Funktionen (Übungstext/Foto-Texterkennung) und in der Desktop-App die abschaltbare Update-Suche bei GitHub (ohne App-Daten)
 - Option **„nur Initialen/Spitznamen statt Klarnamen"**
 - **Pseudonym-Workflow:** Kinder nur mit **Nummern/Decknamen** anlegen und den **Klarnamen über „Namensschlüssel drucken"** auf Papier festhalten (offline &amp; sicher aufbewahren) – so liegt **kein Klarname in der App**
 - **„Alle Daten löschen"** entfernt sämtliche Daten unwiderruflich
