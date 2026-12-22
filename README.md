@@ -56,7 +56,7 @@ Sie brauchen **nichts zu installieren, was Adminrechte erfordert**, und keine Pr
 
 1. Auf **„Releases"** klicken und die Datei **`Schreibzeit-….dmg`** herunterladen.
 2. Die `.dmg` öffnen und **Schreibzeit** in den Ordner **„Programme"** ziehen.
-3. Beim ersten Start: **Rechtsklick auf das Programm → „Öffnen"** (einmalig, da die App nicht aus dem App Store kommt).
+3. **Schreibzeit** in „Programme" doppelklicken. Die App ist signiert und von Apple geprüft; macOS fragt beim ersten Mal nur, ob du sie öffnen möchtest.
 
 ### C) Web-Version – als klickbaren Link bereitstellen (GitHub Pages)
 

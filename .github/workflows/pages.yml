@@ -32,9 +32,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      # Ohne eingeschaltetes Pages brach jeder Push auf main hier rot ab. Einschalten kann es nur
+      # ein Mensch in den Einstellungen; bis dahin wird gebaut und das Veröffentlichen übersprungen.
+      - id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          an="$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)"
+          echo "aktiv=$an" >> "$GITHUB_OUTPUT"
+          if [ "$an" != true ]; then
+            echo "::notice title=Nicht veröffentlicht::GitHub Pages ist für dieses Repo aus (Settings → Pages → Source: GitHub Actions)."
+          fi
+      - if: steps.pages.outputs.aktiv == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.pages.outputs.aktiv == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - id: deployment
+      - if: steps.pages.outputs.aktiv == 'true'
+        id: deployment
         uses: actions/deploy-pages@v4
