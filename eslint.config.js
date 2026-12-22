@@ -15,6 +15,8 @@ export default tseslint.config(
       'coverage',
       '*.config.js',
       '*.config.ts',
+      'electron-builder.cjs',
+      'scripts/signierung.cjs',
     ],
   },
   js.configs.recommended,

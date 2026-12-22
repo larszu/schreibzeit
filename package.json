@@ -40,10 +40,10 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
     "electron:dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env ELECTRON_START_URL=http://localhost:5173 electron .\"",
-    "build:electron": "npm run build && electron-builder --dir --publish never",
-    "build:win": "npm run build && electron-builder --win nsis portable --publish never",
-    "build:mac": "npm run build && electron-builder --mac dmg --publish never",
-    "build:linux": "npm run build && electron-builder --linux AppImage --publish never"
+    "build:electron": "npm run build && electron-builder --config electron-builder.cjs --dir --publish never",
+    "build:win": "npm run build && electron-builder --config electron-builder.cjs --win nsis portable --publish never",
+    "build:mac": "npm run build && electron-builder --config electron-builder.cjs --mac dmg --publish never",
+    "build:linux": "npm run build && electron-builder --config electron-builder.cjs --linux AppImage --publish never"
   },
   "dependencies": {
     "dexie": "^4.4.3",
