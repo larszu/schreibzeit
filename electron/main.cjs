@@ -47,6 +47,11 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#f6f3ec',
     title: 'Schreibzeit',
+    // Unter Linux traegt das Fenster selbst das Symbol (macOS/Windows nehmen es
+    // aus dem Buendel). Quelle: larszu/lz-icons.
+    ...(process.platform === 'linux'
+      ? { icon: path.join(__dirname, '..', 'dist', 'icons', 'icon-512.png') }
+      : {}),
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
